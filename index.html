@@ -1,230 +1,162 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Trevor Vaughn — publications, notes, and personal page."
-    />
+    <meta name="description" content="Trevor Vaughn — graph algorithms, publications, notes, and personal page." />
+    <meta name="theme-color" content="#faf9f6" />
     <title>Trevor Vaughn</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" id="skip-link" href="#main">Skip to content</a>
 
-    <nav class="site-nav" aria-label="Primary">
-      <div class="wrap nav-inner">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="container nav-inner">
+        <a class="nav-brand" href="#general">Trevor Vaughn</a>
         <ul class="nav-links">
-          <li>
-            <a href="#general" data-page="general">General</a>
-          </li>
-          <li>
-            <a href="#notes" data-page="notes">Notes</a>
-          </li>
-          <li>
-            <a href="#personal" data-page="personal">Personal</a>
-          </li>
+          <li><a href="#general" data-page="general" aria-current="page">General</a></li>
+          <li><a href="#notes" data-page="notes">Notes</a></li>
+          <li><a href="#personal" data-page="personal">Personal</a></li>
         </ul>
       </div>
     </nav>
 
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <div class="header-text">
-          <h1 class="site-title">Trevor Vaughn</h1>
-          <p class="lede">
-            Junior at Carnegie Mellon University (graduating this semester)
-          </p>
-          <ul class="external-inline">
-            <li>
-              <a href="https://github.com/t-vaughn" rel="me">GitHub</a>
-            </li>
-            <li>
-              <span class="email-obfuscated">t[letter after m]vaughn at cmu.edu</span>
-            </li>
-          </ul>
+    <div class="container">
+      <header class="hero">
+        <div class="hero-copy">
+          <h1>Trevor Vaughn</h1>
+          <p class="affiliation">Junior at Carnegie Mellon University <span class="affiliation-secondary">(graduating this semester)</span></p>
+          <div class="contact" aria-label="Contact information">
+            <button type="button" id="reveal-email" class="inline-action">Reveal email address <span aria-hidden="true">↗</span></button>
+            <span id="email-result" class="email-result" aria-live="polite"></span>
+            <noscript><span class="js-note">JavaScript is needed to reveal the address.</span></noscript>
+          </div>
         </div>
         <img
-          class="avatar"
+          class="portrait"
           src="assets/picture_of_me.jpg"
-          width="240"
-          height="240"
-          alt=""
+          width="1536"
+          height="2048"
+          alt="Portrait of Trevor Vaughn"
         />
-      </div>
-    </header>
+      </header>
+    </div>
 
-    <main id="main" class="wrap layout-main">
-      <div
-        id="page-general"
-        class="page is-active"
-        data-page="general"
-        aria-labelledby="general-heading"
-      >
-        <section class="section">
-          <h2 id="general-heading">About Me</h2>
-          <p>
-            My interests lie primarily in graph algorithms, especially those relating to flows, cuts, and graph decompositions. I also have an interest in algebraic and additive algorithms, convex optimization, and various areas of combinatorics.
-          </p>
-          <p>
-            I also go by the nickname Ash. I am easiest to reach by email.
-          </p>
+    <main class="container main-content" id="main" tabindex="-1">
+      <div id="page-general" class="page" data-page="general" aria-label="General">
+        <section class="content-section" aria-labelledby="about-heading">
+          <div class="section-heading">
+            <h2 id="about-heading">About</h2>
+          </div>
+          <div class="section-body prose">
+            <p>My interests lie primarily in graph algorithms, especially flows, cuts, and graph decompositions. I am also interested in algebraic and additive algorithms, convex optimization, and combinatorics.</p>
+            <p>I also go by Ash. Email is the easiest way to reach me.</p>
+          </div>
         </section>
 
-        <section class="section" aria-labelledby="pub-heading">
-          <h2 id="pub-heading">Selected Work</h2>
-          <ul class="pub-list">
-            <li class="pub-item">
-              <span class="pub-title">Faster Minimum k-Cut II: Improved Randomized and Deterministic Algorithms for Weighted Graphs</span>
-              <span class="pub-links">
-                <a href="https://arxiv.org/abs/2609.27797">arXiv</a>
-              </span>
-            </li>
-            <li class="pub-item">
-              <span class="pub-title">Deterministic Spectral Sparsification in Almost-Linear Time for Dense Graphs</span>
-              <span class="pub-authors">with Jason Li</span>
-              <span class="pub-links">
-                <a href="https://arxiv.org/abs/2608.13910">arXiv</a>
-              </span>
-            </li>
-            <li class="pub-item">
-              <span class="pub-title">Faster Minimum k-Cut I: Simple and Sparse Weighted Graphs</span>
-              <span class="pub-authors">with Jason Li</span>
-              <span class="pub-links">
-                <a href="https://arxiv.org/abs/2609.27781">arXiv</a>
-              </span>
-            </li>
-            <li class="pub-item">
-              <span class="pub-title">A Simple Las Vegas Algorithm for Sparse Nonnegative Convolution</span>
-              <span class="pub-links">
-                <a href="https://arxiv.org/abs/2608.16123">arXiv</a>
-              </span>
-            </li>
-            <li class="pub-item">
-              <span class="pub-title">Simpler Algorithms for Knapsack, Subset Sum, and Min-Plus Convolution</span>
-              <span class="pub-links">
-                <a href="https://arxiv.org/abs/2609.37449">arXiv</a>
-              </span>
-            </li>
-          </ul>
-        </section>
-      </div>
-
-      <div
-        id="page-notes"
-        class="page"
-        data-page="notes"
-        hidden
-        aria-labelledby="notes-heading"
-      >
-        <section class="section section--solo">
-          <h2 id="notes-heading">Notes and Other Writing</h2>
-          <ul class="notes-list">
-            <li>
-              <a class="note-link" href="assets/notes/notes.pdf">
-                <span class="note-title">Notes</span>
-              </a>
-            </li>
-            <li>
-              <a class="note-link" href="assets/notes/class_reccomendations.pdf">
-                <span class="note-title">Class Reccomendations</span>
-              </a>
-            </li>
-            <li>
-              <a class="note-link" href="assets/notes/directed_low_diameter_decomposition.pdf">
-                <span class="note-title">Simpler Directed LDD</span>
-              </a>
-            </li>
-            <li>
-              <a class="note-link" href="assets/notes/selected_entry_3sum_apsp.pdf">
-                <span class="note-title">Exposition of Selected Entry Matrix Multiplication, APSP, and 3SUM</span>
-              </a>
-            </li>
-            <!-- <li> -->
-              <!-- <a class="note-link" href="assets/notes/another-note.pdf"> -->
-                <!-- <span class="note-title">Second note placeholder</span> -->
-                <!-- <time class="note-date" datetime="2026-01-15">Jan 2026</time> -->
-              <!-- </a> -->
-            <!-- </li> -->
-          </ul>
+        <section class="content-section" aria-labelledby="work-heading">
+          <div class="section-heading">
+            <h2 id="work-heading">Selected work</h2>
+            <button id="work-toggle" class="inline-action work-toggle" type="button" aria-expanded="false" aria-controls="work-list">
+              View all work <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div class="section-body">
+            <ul id="work-list" class="entry-list" aria-label="Selected work">
+              <li class="entry">
+                <div class="entry-main">
+                  <a class="entry-title" href="https://arxiv.org/abs/2609.27797">Faster Minimum <i>k</i>-Cut II: Improved Randomized and Deterministic Algorithms for Weighted Graphs</a>
+                </div>
+                <a class="entry-type" href="https://arxiv.org/abs/2609.27797" aria-label="arXiv: Faster Minimum k-Cut II">arXiv <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="entry">
+                <div class="entry-main">
+                  <a class="entry-title" href="https://arxiv.org/abs/2608.13910">Deterministic Spectral Sparsification in Almost-Linear Time for Dense Graphs</a>
+                  <p class="entry-meta">with Jason Li</p>
+                </div>
+                <a class="entry-type" href="https://arxiv.org/abs/2608.13910" aria-label="arXiv: Deterministic Spectral Sparsification">arXiv <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="entry">
+                <div class="entry-main">
+                  <a class="entry-title" href="https://arxiv.org/abs/2608.16123">A Simple Las Vegas Algorithm for Sparse Nonnegative Convolution</a>
+                </div>
+                <a class="entry-type" href="https://arxiv.org/abs/2608.16123" aria-label="arXiv: Sparse Nonnegative Convolution">arXiv <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="entry extra-work" hidden>
+                <div class="entry-main">
+                  <a class="entry-title" href="https://arxiv.org/abs/2609.27781">Faster Minimum <i>k</i>-Cut I: Simple and Sparse Weighted Graphs</a>
+                  <p class="entry-meta">with Jason Li</p>
+                </div>
+                <a class="entry-type" href="https://arxiv.org/abs/2609.27781" aria-label="arXiv: Faster Minimum k-Cut I">arXiv <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="entry extra-work" hidden>
+                <div class="entry-main">
+                  <a class="entry-title" href="https://arxiv.org/abs/2609.37449">Simpler Algorithms for Knapsack, Subset Sum, and Min-Plus Convolution</a>
+                </div>
+                <a class="entry-type" href="https://arxiv.org/abs/2609.37449" aria-label="arXiv: Knapsack, Subset Sum, and Min-Plus Convolution">arXiv <span aria-hidden="true">↗</span></a>
+              </li>
+            </ul>
+          </div>
         </section>
       </div>
 
-      <div
-        id="page-personal"
-        class="page"
-        data-page="personal"
-        hidden
-        aria-labelledby="personal-heading"
-      >
-        <section class="section section--solo">
-          <h2 id="personal-heading">Personal</h2>
-          <ul class="personal-list">
-            <li>I have an interest in classical music, opera, theatre, literature, and film.</li>
-            <li>Hobbies: singing, poetry.</li>
-            <li>Favorite films: <a href="https://en.wikipedia.org/wiki/Persona_(1966_film)">Persona</a>, <a href="https://en.wikipedia.org/wiki/Cries_and_Whispers">Cries and Whispers</a>, <a href="https://en.wikipedia.org/wiki/Stalker_(1979_film)">Stalker</a>, <a href="https://en.wikipedia.org/wiki/The_Seventh_Seal">The Seventh Seal</a></li>
-            <li>Favorite plays: Richard II, Antony and Cleopatra, Macbeth</li>
-          </ul>
+      <div id="page-notes" class="page" data-page="notes" hidden aria-label="Notes">
+        <section class="content-section" aria-labelledby="notes-heading">
+          <div class="section-heading">
+            <h2 id="notes-heading">Notes and<br class="wide-break" /> other writing</h2>
+          </div>
+          <div class="section-body">
+            <ul class="entry-list note-list" aria-label="Notes and other writing">
+              <li class="entry">
+                <a class="entry-title" href="assets/notes/notes.pdf">Notes</a>
+                <a class="entry-type" href="assets/notes/notes.pdf" aria-label="Open Notes PDF">PDF <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="entry">
+                <a class="entry-title" href="assets/notes/class_reccomendations.pdf">Class Recommendations</a>
+                <a class="entry-type" href="assets/notes/class_reccomendations.pdf" aria-label="Open Class Recommendations PDF">PDF <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="entry">
+                <a class="entry-title" href="assets/notes/directed_low_diameter_decomposition.pdf">Simpler Directed LDD</a>
+                <a class="entry-type" href="assets/notes/directed_low_diameter_decomposition.pdf" aria-label="Open Simpler Directed LDD PDF">PDF <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="entry">
+                <a class="entry-title" href="assets/notes/selected_entry_3sum_apsp.pdf">Exposition of Selected Entry Matrix Multiplication, APSP, and 3SUM</a>
+                <a class="entry-type" href="assets/notes/selected_entry_3sum_apsp.pdf" aria-label="Open Selected Entry Matrix Multiplication note PDF">PDF <span aria-hidden="true">↗</span></a>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <div id="page-personal" class="page" data-page="personal" hidden aria-label="Personal">
+        <section class="content-section" aria-labelledby="personal-heading">
+          <div class="section-heading">
+            <h2 id="personal-heading">Personal</h2>
+          </div>
+          <div class="section-body prose">
+            <p>Outside mathematics, I enjoy classical music, opera, theatre, literature, and film. My hobbies include singing and poetry.</p>
+            <dl class="favorites">
+              <div>
+                <dt>Favorite films</dt>
+                <dd><a href="https://en.wikipedia.org/wiki/Persona_(1966_film)"><i>Persona</i></a>, <a href="https://en.wikipedia.org/wiki/Cries_and_Whispers"><i>Cries and Whispers</i></a>, <a href="https://en.wikipedia.org/wiki/Stalker_(1979_film)"><i>Stalker</i></a>, and <a href="https://en.wikipedia.org/wiki/The_Seventh_Seal"><i>The Seventh Seal</i></a>.</dd>
+              </div>
+              <div>
+                <dt>Favorite plays</dt>
+                <dd><i>Richard II</i>, <i>Antony and Cleopatra</i>, and <i>Macbeth</i>.</dd>
+              </div>
+            </dl>
+          </div>
         </section>
       </div>
     </main>
 
     <footer class="site-footer">
-      <div class="wrap">
-        <p>
-          © <span id="year"></span> Trevor Vaughn. Source:
-          <a href="https://github.com/t-vaughn/t-vaughn.github.io">t-vaughn.github.io</a>.
-          Hosted on
-          <a href="https://pages.github.com/">GitHub Pages</a>.
-        </p>
-      </div>
+      <div class="container footer-inner">©&nbsp;<span id="year">2026</span>&nbsp;Trevor Vaughn</div>
     </footer>
-
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      var pages = document.querySelectorAll(".page");
-      var navLinks = document.querySelectorAll(".nav-links a[data-page]");
-      var defaultPage = "general";
-
-      function showPage(id) {
-        if (!document.getElementById("page-" + id)) id = defaultPage;
-
-        pages.forEach(function (page) {
-          var active = page.dataset.page === id;
-          page.classList.toggle("is-active", active);
-          page.hidden = !active;
-        });
-
-        navLinks.forEach(function (link) {
-          var current = link.dataset.page === id;
-          link.setAttribute("aria-current", current ? "page" : "false");
-        });
-
-        if (location.hash !== "#" + id) {
-          history.replaceState(null, "", "#" + id);
-        }
-      }
-
-      navLinks.forEach(function (link) {
-        link.addEventListener("click", function (event) {
-          event.preventDefault();
-          showPage(link.dataset.page);
-        });
-      });
-
-      window.addEventListener("hashchange", function () {
-        showPage(location.hash.slice(1) || defaultPage);
-      });
-
-      showPage(location.hash.slice(1) || defaultPage);
-    </script>
   </body>
 </html>
