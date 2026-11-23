@@ -20,7 +20,6 @@
         <a class="nav-brand" href="#general">Trevor Vaughn</a>
         <ul class="nav-links">
           <li><a href="#general" data-page="general" aria-current="page">General</a></li>
-          <li><a href="#notes" data-page="notes">Notes</a></li>
           <li><a href="#personal" data-page="personal">Personal</a></li>
         </ul>
       </div>
@@ -54,8 +53,8 @@
             <h2 id="about-heading">About</h2>
           </div>
           <div class="section-body prose">
-            <p>My interests lie primarily in graph algorithms, especially flows, cuts, and graph decompositions. I am also interested in algebraic and additive algorithms, convex optimization, and combinatorics.</p>
-            <p>I also go by Ash. Email is the easiest way to reach me.</p>
+            <p>I’m interested in graph algorithms, especially cuts, flows, graph decompositions, and sparsification. I also like algebraic and spectral algorithms, convex optimization, and algorithms for additive problems such as knapsack, subset sum, and convolution.</p>
+            <p>I’m from Arizona and also go by Ash. Email is the easiest way to reach me.</p>
           </div>
         </section>
 
@@ -68,33 +67,39 @@
           </div>
           <div class="section-body">
             <ul id="work-list" class="entry-list" aria-label="Selected work">
-              <li class="entry">
+              <li class="entry" data-all-order="2">
                 <div class="entry-main">
                   <a class="entry-title" href="https://arxiv.org/abs/2609.27797">Faster Minimum <i>k</i>-Cut II: Improved Randomized and Deterministic Algorithms for Weighted Graphs</a>
                 </div>
                 <a class="entry-type" href="https://arxiv.org/abs/2609.27797" aria-label="arXiv: Faster Minimum k-Cut II">arXiv <span aria-hidden="true">↗</span></a>
               </li>
-              <li class="entry">
+              <li class="entry" data-all-order="4">
                 <div class="entry-main">
                   <a class="entry-title" href="https://arxiv.org/abs/2608.13910">Deterministic Spectral Sparsification in Almost-Linear Time for Dense Graphs</a>
                   <p class="entry-meta">with Jason Li</p>
                 </div>
                 <a class="entry-type" href="https://arxiv.org/abs/2608.13910" aria-label="arXiv: Deterministic Spectral Sparsification">arXiv <span aria-hidden="true">↗</span></a>
               </li>
-              <li class="entry">
+              <li class="entry" data-all-order="6">
+                <div class="entry-main">
+                  <a class="entry-title" href="https://arxiv.org/abs/2611.27907">Linear-Size Spectral Sparsification by Sign Descent</a>
+                </div>
+                <a class="entry-type" href="https://arxiv.org/abs/2611.27907" aria-label="arXiv: Linear-Size Spectral Sparsification by Sign Descent">arXiv <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="entry" data-all-order="3">
                 <div class="entry-main">
                   <a class="entry-title" href="https://arxiv.org/abs/2608.16123">A Simple Las Vegas Algorithm for Sparse Nonnegative Convolution</a>
                 </div>
                 <a class="entry-type" href="https://arxiv.org/abs/2608.16123" aria-label="arXiv: Sparse Nonnegative Convolution">arXiv <span aria-hidden="true">↗</span></a>
               </li>
-              <li class="entry extra-work" hidden>
+              <li class="entry extra-work" data-all-order="1" hidden>
                 <div class="entry-main">
                   <a class="entry-title" href="https://arxiv.org/abs/2609.27781">Faster Minimum <i>k</i>-Cut I: Simple and Sparse Weighted Graphs</a>
                   <p class="entry-meta">with Jason Li</p>
                 </div>
                 <a class="entry-type" href="https://arxiv.org/abs/2609.27781" aria-label="arXiv: Faster Minimum k-Cut I">arXiv <span aria-hidden="true">↗</span></a>
               </li>
-              <li class="entry extra-work" hidden>
+              <li class="entry extra-work" data-all-order="5" hidden>
                 <div class="entry-main">
                   <a class="entry-title" href="https://arxiv.org/abs/2609.37449">Simpler Algorithms for Knapsack, Subset Sum, and Min-Plus Convolution</a>
                 </div>
@@ -103,22 +108,16 @@
             </ul>
           </div>
         </section>
-      </div>
 
-      <div id="page-notes" class="page" data-page="notes" hidden aria-label="Notes">
-        <section class="content-section" aria-labelledby="notes-heading">
+        <section id="notes" class="content-section" aria-labelledby="notes-heading">
           <div class="section-heading">
-            <h2 id="notes-heading">Notes and<br class="wide-break" /> other writing</h2>
+            <h2 id="notes-heading">Notes and<br class="wide-break" /> technical writing</h2>
           </div>
           <div class="section-body">
-            <ul class="entry-list note-list" aria-label="Notes and other writing">
+            <ul class="entry-list note-list" aria-labelledby="notes-heading">
               <li class="entry">
                 <a class="entry-title" href="assets/notes/notes.pdf">Notes</a>
                 <a class="entry-type" href="assets/notes/notes.pdf" aria-label="Open Notes PDF">PDF <span aria-hidden="true">↗</span></a>
-              </li>
-              <li class="entry">
-                <a class="entry-title" href="assets/notes/class_reccomendations.pdf">Class Recommendations</a>
-                <a class="entry-type" href="assets/notes/class_reccomendations.pdf" aria-label="Open Class Recommendations PDF">PDF <span aria-hidden="true">↗</span></a>
               </li>
               <li class="entry">
                 <a class="entry-title" href="assets/notes/directed_low_diameter_decomposition.pdf">Simpler Directed LDD</a>
@@ -127,6 +126,20 @@
               <li class="entry">
                 <a class="entry-title" href="assets/notes/selected_entry_3sum_apsp.pdf">Exposition of Selected Entry Matrix Multiplication, APSP, and 3SUM</a>
                 <a class="entry-type" href="assets/notes/selected_entry_3sum_apsp.pdf" aria-label="Open Selected Entry Matrix Multiplication note PDF">PDF <span aria-hidden="true">↗</span></a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="other-writing-heading">
+          <div class="section-heading">
+            <h2 id="other-writing-heading">Other writing</h2>
+          </div>
+          <div class="section-body">
+            <ul class="entry-list note-list" aria-labelledby="other-writing-heading">
+              <li class="entry">
+                <a class="entry-title" href="assets/notes/class_reccomendations.pdf">CMU Class Recommendations</a>
+                <a class="entry-type" href="assets/notes/class_reccomendations.pdf" aria-label="Open CMU Class Recommendations PDF">PDF <span aria-hidden="true">↗</span></a>
               </li>
             </ul>
           </div>

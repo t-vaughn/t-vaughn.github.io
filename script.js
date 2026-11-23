@@ -1,7 +1,6 @@
 "use strict";
 
-// Three views, preserving the URLs #general, #notes, and #personal.
-const pages = new Set(["general", "notes", "personal"]);
+const pages = new Set(["general", "personal"]);
 const navLinks = document.querySelectorAll(".nav-links a[data-page]");
 const pageElements = document.querySelectorAll(".page");
 
@@ -27,32 +26,40 @@ function showPage(page, scrollToTop = false) {
   if (scrollToTop) window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-showPage(activePageFromHash());
+function showPageFromHash(scrollToTop = false) {
+  const isNotesLink = window.location.hash.toLowerCase() === "#notes";
+  showPage(activePageFromHash(), scrollToTop && !isNotesLink);
+  if (isNotesLink) document.getElementById("notes").scrollIntoView({ behavior: "instant" });
+}
+
+showPageFromHash();
 // Update immediately on clicks and also respond to back/forward hash changes.
 navLinks.forEach((link) => {
   link.addEventListener("click", () => showPage(link.dataset.page, true));
 });
 document.querySelector(".nav-brand").addEventListener("click", () => showPage("general", true));
-window.addEventListener("hashchange", () => showPage(activePageFromHash(), true));
+window.addEventListener("hashchange", () => showPageFromHash(true));
 
-// This skip link does not change the current view when used on Notes or Personal.
+// Focus the main content in the current view.
 document.getElementById("skip-link").addEventListener("click", (event) => {
   event.preventDefault();
   document.getElementById("main").focus({ preventScroll: true });
   document.getElementById("main").scrollIntoView({ behavior: "instant" });
 });
 
-// A compact disclosure shows only three papers by default.
 const workToggle = document.getElementById("work-toggle");
-const extraPapers = document.querySelectorAll(".extra-work");
 const workHeading = document.getElementById("work-heading");
 const workList = document.getElementById("work-list");
+const papers = Array.from(workList.children);
+const allPapers = [...papers].sort((a, b) =>
+  Number(b.dataset.allOrder) - Number(a.dataset.allOrder)
+);
 workToggle.addEventListener("click", () => {
   const expanded = workToggle.getAttribute("aria-expanded") !== "true";
-  extraPapers.forEach((paper) => { paper.hidden = !expanded; });
+  workList.append(...(expanded ? allPapers : papers));
+  papers.forEach((paper) => { paper.hidden = !expanded && paper.classList.contains("extra-work"); });
   workHeading.textContent = expanded ? "All work" : "Selected work";
   workList.setAttribute("aria-label", expanded ? "All work" : "Selected work");
-  workList.classList.toggle("is-expanded", expanded);
   workToggle.innerHTML = expanded
     ? 'Show selected work <span aria-hidden="true">↗</span>'
     : 'View all work <span aria-hidden="true">↗</span>';
