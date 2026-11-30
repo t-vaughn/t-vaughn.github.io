@@ -1,0 +1,58 @@
+% Build from the repository root (keep intermediate files outside assets):
+% mkdir -p /tmp/vaughn-cv-build
+% pdflatex -halt-on-error -output-directory=/tmp/vaughn-cv-build -jobname=cv assets/eth_cv_final.tex
+% Run pdflatex a second time, then copy /tmp/vaughn-cv-build/cv.pdf to assets/cv.pdf.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=0.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,microtype,xcolor,titlesec}
+\definecolor{accent}{RGB}{47,93,76}
+\definecolor{muted}{RGB}{85,94,89}
+\usepackage[colorlinks=true,urlcolor=accent,pdfauthor={Trevor (Ash) Vaughn},pdftitle={Trevor (Ash) Vaughn -- Curriculum Vitae}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{-4pt}\color{accent}\rule{\textwidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\newcommand{\paper}[4]{%
+  \begin{samepage}
+    \href{https://arxiv.org/abs/#1}{\textbf{#2}}\par\nopagebreak
+    #3.\enspace\href{https://arxiv.org/abs/#1}{arXiv:#1}\hfill\textcolor{muted}{#4}\par
+  \end{samepage}\vspace{6pt}
+}
+\begin{document}
+{\fontsize{25}{29}\selectfont\bfseries Trevor (Ash) Vaughn}\par
+\vspace{5pt}
+\href{mailto:tnvaughn@cmu.edu}{tnvaughn@cmu.edu}\enspace\textcolor{muted}{|}\enspace
+\href{https://t-vaughn.github.io/}{t-vaughn.github.io}\enspace\textcolor{muted}{|}\enspace
+\href{https://github.com/t-vaughn}{github.com/t-vaughn}\par
+\vspace{3pt}
+\textcolor{muted}{Pittsburgh, Pennsylvania, USA}
+
+\section{Education}
+\textbf{Carnegie Mellon University}\hfill Aug. 2024--present\par
+B.S. in Computer Science, School of Computer Science\hfill Expected Dec. 2026\par
+\textbf{GPA:} 3.95/4.00. \textbf{Honors:} Dean's List, High Honors (four completed semesters).\par
+\vspace{3pt}
+\textbf{Selected coursework:} Graduate Computational Complexity Theory (in progress), Randomized Algorithms, Parallel and Concurrent Algorithms, Algebraic and Numerical Algorithms, Algorithm Design and Analysis, Extremal Combinatorics, Algebraic Topology.
+
+\section{Research Interests}
+Graph algorithms, especially cuts, flows, graph decompositions, and sparsification; spectral and algebraic algorithms; continuous optimization and derandomization; knapsack, subset sum, and convolution.
+
+\section{Preprints}
+\paper{2611.36753}{Cut-Matching with Attenuation: Faster Expander Decompositions and Approximate Max Flow}{Trevor Vaughn}{Nov. 2026}
+\paper{2611.27907}{Linear-Size Spectral Sparsification by Sign Descent}{Trevor Vaughn}{Nov. 2026}
+\paper{2608.13910}{Deterministic Spectral Sparsification in Almost-Linear Time for Dense Graphs}{Jason Li and Trevor Vaughn}{Aug. 2026}
+\paper{2608.16123}{A Simple Las Vegas Algorithm for Sparse Nonnegative Convolution}{Trevor Vaughn}{Aug. 2026}
+\paper{2609.27797}{Faster Minimum \textit{k}-Cut II: Improved Randomized and Deterministic Algorithms for Weighted Graphs}{Trevor Vaughn}{Sept. 2026}
+\paper{2609.27781}{Faster Minimum \textit{k}-Cut I: Simple and Sparse Weighted Graphs}{Jason Li and Trevor Vaughn}{Sept. 2026}
+
+\section{Software and Technical Skills}
+\href{https://github.com/t-vaughn/ashtl}{\textbf{ashtl}}: Rust reference library for algorithms and data structures, including graph and algebraic algorithms.\par
+\vspace{4pt}
+\textbf{Programming:} Rust, C++, C, Python, Lean, Bash.\par
+\textbf{Tools:} Linux, Git, \LaTeX.
+
+\vfill
+{\small\textcolor{muted}{Updated November 2026}}
+\end{document}
