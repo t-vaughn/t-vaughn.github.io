@@ -47,25 +47,6 @@ document.getElementById("skip-link").addEventListener("click", (event) => {
   document.getElementById("main").scrollIntoView({ behavior: "instant" });
 });
 
-const workToggle = document.getElementById("work-toggle");
-const workHeading = document.getElementById("work-heading");
-const workList = document.getElementById("work-list");
-const papers = Array.from(workList.children);
-const allPapers = [...papers].sort((a, b) =>
-  Number(b.dataset.allOrder) - Number(a.dataset.allOrder)
-);
-workToggle.addEventListener("click", () => {
-  const expanded = workToggle.getAttribute("aria-expanded") !== "true";
-  workList.append(...(expanded ? allPapers : papers));
-  papers.forEach((paper) => { paper.hidden = !expanded && paper.classList.contains("extra-work"); });
-  workHeading.textContent = expanded ? "All work" : "Selected work";
-  workList.setAttribute("aria-label", expanded ? "All work" : "Selected work");
-  workToggle.innerHTML = expanded
-    ? 'Show selected work <span aria-hidden="true">↗</span>'
-    : 'View all work <span aria-hidden="true">↗</span>';
-  workToggle.setAttribute("aria-expanded", String(expanded));
-});
-
 // The address is absent from HTML, the initial DOM, and literal JS strings.
 // Construct it only after a visitor explicitly requests it. This discourages
 // straightforward crawlers, but cannot defeat bots that execute and interact
