@@ -1,6 +1,6 @@
 "use strict";
 
-const pages = new Set(["general", "personal"]);
+const pages = new Set(["general", "notes", "personal"]);
 const navLinks = document.querySelectorAll(".nav-links a[data-page]");
 const pageElements = document.querySelectorAll(".page");
 
@@ -26,19 +26,13 @@ function showPage(page, scrollToTop = false) {
   if (scrollToTop) window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-function showPageFromHash(scrollToTop = false) {
-  const isNotesLink = window.location.hash.toLowerCase() === "#notes";
-  showPage(activePageFromHash(), scrollToTop && !isNotesLink);
-  if (isNotesLink) document.getElementById("notes").scrollIntoView({ behavior: "instant" });
-}
-
-showPageFromHash();
+showPage(activePageFromHash());
 // Update immediately on clicks and also respond to back/forward hash changes.
 navLinks.forEach((link) => {
   link.addEventListener("click", () => showPage(link.dataset.page, true));
 });
 document.querySelector(".nav-brand").addEventListener("click", () => showPage("general", true));
-window.addEventListener("hashchange", () => showPageFromHash(true));
+window.addEventListener("hashchange", () => showPage(activePageFromHash(), true));
 
 // Focus the main content in the current view.
 document.getElementById("skip-link").addEventListener("click", (event) => {

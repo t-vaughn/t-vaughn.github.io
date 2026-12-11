@@ -20,6 +20,7 @@
         <a class="nav-brand" href="#general">Trevor Vaughn</a>
         <ul class="nav-links">
           <li><a href="#general" data-page="general" aria-current="page">General</a></li>
+          <li><a href="#notes" data-page="notes">Notes</a></li>
           <li><a href="#personal" data-page="personal">Personal</a></li>
         </ul>
       </div>
@@ -29,7 +30,7 @@
       <header class="hero">
         <div class="hero-copy">
           <h1>Trevor Vaughn</h1>
-          <p class="affiliation">Junior at Carnegie Mellon University <span class="affiliation-secondary">(graduating this semester)</span></p>
+          <p class="affiliation">B.S. in Computer Science, Carnegie Mellon University <span class="affiliation-secondary">(December 2026)</span></p>
           <div class="contact" aria-label="Contact information">
             <button type="button" id="reveal-email" class="inline-action">Reveal email address <span aria-hidden="true">↗</span></button>
             <span id="email-result" class="email-result" aria-live="polite"></span>
@@ -90,33 +91,74 @@
                 </div>
                 <a class="entry-type" href="https://arxiv.org/abs/2609.27797" aria-label="arXiv: Faster Minimum k-Cut II">arXiv <span aria-hidden="true">↗</span></a>
               </li>
+              <li class="entry">
+                <div class="entry-main">
+                  <a class="entry-title" href="https://arxiv.org/abs/2608.16123">A Simple Las Vegas Algorithm for Sparse Nonnegative Convolution</a>
+                </div>
+                <a class="entry-type" href="https://arxiv.org/abs/2608.16123" aria-label="arXiv: Sparse Nonnegative Convolution">arXiv <span aria-hidden="true">↗</span></a>
+              </li>
             </ul>
           </div>
         </section>
+      </div>
 
-        <section id="notes" class="content-section" aria-labelledby="notes-heading">
+      <div id="page-notes" class="page" data-page="notes" hidden aria-label="Notes">
+        <section class="content-section" aria-labelledby="notes-heading">
           <div class="section-heading">
             <h2 id="notes-heading">Notes and<br class="wide-break" /> technical writing</h2>
           </div>
           <div class="section-body">
             <ul class="entry-list note-list" aria-labelledby="notes-heading">
               <li class="entry">
-                <a class="entry-title" href="assets/notes/notes.pdf">Notes</a>
+                <div class="entry-main">
+                  <a class="entry-title" href="assets/notes/notes.pdf">Notes</a>
+                  <p class="entry-meta">Notes on graph algorithms, combinatorics, algebra, and optimization. The Highlights section near the front points to material I find particularly interesting.</p>
+                </div>
                 <a class="entry-type" href="assets/notes/notes.pdf" aria-label="Open Notes PDF">PDF <span aria-hidden="true">↗</span></a>
               </li>
               <li class="entry">
-                <a class="entry-title" href="assets/notes/directed_low_diameter_decomposition.pdf">Simpler Directed LDD</a>
+                <div class="entry-main">
+                  <a class="entry-title" href="assets/notes/det_polytime_spars.pdf">Simple Deterministic Polynomial-Time Algorithms for Linear-Size Spectral Sparsification</a>
+                  <p class="entry-meta">A greedy partial coloring gives a simple construction of linear-size spectral sparsifiers. Extending the argument to handle linear constraints gives unit-circle sparsifiers and recovers the trace-sensitive bound used in ultrasparsification.</p>
+                </div>
+                <a class="entry-type" href="assets/notes/det_polytime_spars.pdf" aria-label="Open Linear-Size Spectral Sparsification note PDF">PDF <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="entry">
+                <div class="entry-main">
+                  <a class="entry-title" href="assets/notes/directed_low_diameter_decomposition.pdf">Simpler Directed Low-Diameter Decomposition</a>
+                  <p class="entry-meta">A simpler construction that uses one-sided balls to decompose directed graphs.</p>
+                </div>
                 <a class="entry-type" href="assets/notes/directed_low_diameter_decomposition.pdf" aria-label="Open Simpler Directed LDD PDF">PDF <span aria-hidden="true">↗</span></a>
               </li>
               <li class="entry">
-                <a class="entry-title" href="assets/notes/selected_entry_3sum_apsp.pdf">Exposition of Selected Entry Matrix Multiplication, APSP, and 3SUM</a>
+                <div class="entry-main">
+                  <a class="entry-title" href="assets/notes/selected_entry_3sum_apsp.pdf">Selected-Entry Matrix Multiplication, APSP, and Integer 3SUM</a>
+                  <p class="entry-meta">How to compute only the requested entries of a matrix product by sharing smaller products. The note gives a direct reduction from all-pairs shortest paths and also explains an algorithm for integer 3SUM.</p>
+                </div>
                 <a class="entry-type" href="assets/notes/selected_entry_3sum_apsp.pdf" aria-label="Open Selected Entry Matrix Multiplication note PDF">PDF <span aria-hidden="true">↗</span></a>
               </li>
-              <li class="entry">
-                <a class="entry-title" href="assets/notes/isolating_steiner_gomory_hu.pdf">Faster Isolating and Steiner Cuts and Gomory-Hu Trees</a>
-                <a class="entry-type" href="assets/notes/isolating_steiner_gomory_hu.pdf" aria-label="Open Faster Isolating and Steiner Cuts and Gomory-Hu Trees note PDF">PDF <span aria-hidden="true">↗</span></a>
-              </li>
             </ul>
+          </div>
+        </section>
+      </div>
+
+      <div id="page-personal" class="page" data-page="personal" hidden aria-label="Personal">
+        <section class="content-section" aria-labelledby="personal-heading">
+          <div class="section-heading">
+            <h2 id="personal-heading">Personal</h2>
+          </div>
+          <div class="section-body prose">
+            <p>I enjoy classical music, opera, theatre, literature, and film. My hobbies include singing and poetry.</p>
+            <dl class="favorites">
+              <div>
+                <dt>Favorite films</dt>
+                <dd><a href="https://en.wikipedia.org/wiki/Persona_(1966_film)"><i>Persona</i></a>, <a href="https://en.wikipedia.org/wiki/Cries_and_Whispers"><i>Cries and Whispers</i></a>, <a href="https://en.wikipedia.org/wiki/Stalker_(1979_film)"><i>Stalker</i></a>, and <a href="https://en.wikipedia.org/wiki/The_Seventh_Seal"><i>The Seventh Seal</i></a>.</dd>
+              </div>
+              <div>
+                <dt>Favorite plays</dt>
+                <dd><i>Richard II</i>, <i>Antony and Cleopatra</i>, and <i>Macbeth</i>.</dd>
+              </div>
+            </dl>
           </div>
         </section>
 
@@ -131,27 +173,6 @@
                 <a class="entry-type" href="assets/notes/class_reccomendations.pdf" aria-label="Open CMU Class Recommendations PDF">PDF <span aria-hidden="true">↗</span></a>
               </li>
             </ul>
-          </div>
-        </section>
-      </div>
-
-      <div id="page-personal" class="page" data-page="personal" hidden aria-label="Personal">
-        <section class="content-section" aria-labelledby="personal-heading">
-          <div class="section-heading">
-            <h2 id="personal-heading">Personal</h2>
-          </div>
-          <div class="section-body prose">
-            <p>Outside mathematics, I enjoy classical music, opera, theatre, literature, and film. My hobbies include singing and poetry.</p>
-            <dl class="favorites">
-              <div>
-                <dt>Favorite films</dt>
-                <dd><a href="https://en.wikipedia.org/wiki/Persona_(1966_film)"><i>Persona</i></a>, <a href="https://en.wikipedia.org/wiki/Cries_and_Whispers"><i>Cries and Whispers</i></a>, <a href="https://en.wikipedia.org/wiki/Stalker_(1979_film)"><i>Stalker</i></a>, and <a href="https://en.wikipedia.org/wiki/The_Seventh_Seal"><i>The Seventh Seal</i></a>.</dd>
-              </div>
-              <div>
-                <dt>Favorite plays</dt>
-                <dd><i>Richard II</i>, <i>Antony and Cleopatra</i>, and <i>Macbeth</i>.</dd>
-              </div>
-            </dl>
           </div>
         </section>
       </div>
